@@ -63,7 +63,6 @@ const q=list[i][S.lang==="ar"?1:2];el("div",`${i+1}/${list.length} — ${q[0]}`,
 order.forEach(k=>{const b=el("button",q[k],o,picked?(k===1?"ok":k===picked?"no":""):"");b.disabled=!!picked;b.onclick=()=>answer(k)});
 if(picked){el("div",`${picked===1?t.ok:t.no} ${q[5]}`,v,"c");el("button",t.n,v,"p").onclick=()=>{if(++i<list.length)next();else{screen="end";draw()}}}}
 document.getElementById("l").onclick=()=>{S.lang=S.lang==="ar"?"en":"ar";save();draw()};
-draw();
   const H=[
 [ /* المستوى 2 */
 [0,["في أي عام وقعت معركة حطين؟","1187","1099","1260","1291","انتصر فيها صلاح الدين."],["In what year was the Battle of Hattin?","1187","1099","1260","1291","Saladin won it."]],
@@ -403,5 +402,16 @@ draw();
 [4,["ما اسم الجهاز الذي يقيس اللزوجة؟","مقياس اللزوجة","البارومتر","الأمبيرمتر","الترمومتر","يقيس مقاومة السائل للجريان."],["What instrument measures viscosity?","Viscometer","Barometer","Ammeter","Thermometer","It measures a fluid's resistance to flow."]]
   ]
 ];
-const base=start;start=function(c){const lv=1+Math.floor(S.pts/100);if(c<0||lv<2)return base(c);daily=false;const idx=Math.min(lv,40)-2;const pool=H[idx]||H[H.length-1];list=pool.filter(q=>q[0]===c);i=score=0;screen="q";next()};
+const base=start;
+start=function(c){
+  const lv=1+Math.floor(S.pts/100);
+  if(c<0||lv<2)return base(c);
+  const idx=Math.min(lv,40)-2;
+  const pool=H[idx]||H[H.length-1];
+  list=pool.filter(q=>q[0]===c);
+  i=score=0;
+  screen="q";
+  next();
+};
+draw();
 </script></body></html>
