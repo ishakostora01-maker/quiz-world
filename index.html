@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUIZ WORLD - لعبة الأسئلة والمعلومات</title>
+<meta name="description" content="QUIZ WORLD لعبة أسئلة ومعلومات بالعربية والإنجليزية في التاريخ والجغرافيا والعلوم والرياضة.">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f4f2ff;--card:#fff;--tx:#1d1740;--ac:#5b3df5;--ok:#12804a;--no:#c22d3f}
+@media(prefers-color-scheme:dark){:root{--bg:#120f26;--card:#1e1a3d;--tx:#f1efff;--ac:#8d76ff;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,Tahoma,sans-serif;line-height:1.6}
+main{max-width:560px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.5rem;color:var(--ac);margin:0}
+button{font:inherit;color:var(--tx);background:var(--card);border:2px solid transparent;border-radius:14px;padding:12px 16px;cursor:pointer}
+button:focus-visible{border-color:var(--ac)}
+.g{display:grid;gap:10px;grid-template-columns:1fr 1fr}.o{display:grid;gap:10px}.o button{text-align:start}
+.c{background:var(--card);border-radius:16px;padding:16px;margin:14px 0}.p{background:var(--ac);color:#fff;width:100%;margin-top:12px}
+.o .ok{background:var(--ok);color:#fff}.o .no{background:var(--no);color:#fff}
+</style></head><body><main><header><h1 dir="ltr">QUIZ WORLD</h1><button id="l"></button></header><div id="v"></div></main>
+<script>
+/* [category, ar:[q,correct,w,w,w,why], en:[...]] */
+const Q=[
+[0,["من هو أول الخلفاء الراشدين؟","أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب","تولى أبو بكر الخلافة سنة 632م."],["Who was the first Rashidun caliph?","Abu Bakr","Umar","Uthman","Ali","Abu Bakr became caliph in 632."]],
+[0,["في أي عام انتهت الحرب العالمية الثانية؟","1945","1918","1939","1950","استسلمت اليابان رسمياً في سبتمبر 1945."],["In what year did World War II end?","1945","1918","1939","1950","Japan formally surrendered in September 1945."]],
+[0,["أي حضارة بنت ماتشو بيتشو؟","الإنكا","المايا","الأزتك","الرومان","بناها الإنكا في القرن الخامس عشر."],["Which civilization built Machu Picchu?","Inca","Maya","Aztec","Roman","The Inca built it in the 15th century."]],
+[0,["في أي عام فتح العثمانيون القسطنطينية؟","1453","1492","1258","1517","فتحها السلطان محمد الثاني."],["In what year did the Ottomans take Constantinople?","1453","1492","1258","1517","Sultan Mehmed II led the conquest."]],
+[1,["ما عاصمة اليابان؟","طوكيو","بكين","سيول","بانكوك","طوكيو هي مقر الحكومة اليابانية."],["What is the capital of Japan?","Tokyo","Beijing","Seoul","Bangkok","Tokyo is Japan's seat of government."]],
+[1,["ما أكبر محيط في العالم؟","الهادئ","الأطلسي","الهندي","المتجمد الشمالي","يغطي نحو ثلث سطح الأرض."],["Which is the largest ocean?","Pacific","Atlantic","Indian","Arctic","It covers about a third of Earth."]],
+[1,["ما أكبر دولة في أفريقيا مساحةً؟","الجزائر","السودان","ليبيا","مصر","صارت الأكبر بعد تقسيم السودان عام 2011."],["Which African country is largest by area?","Algeria","Sudan","Libya","Egypt","It became the largest when Sudan split in 2011."]],
+[1,["ما عاصمة أستراليا؟","كانبرا","سيدني","ملبورن","بيرث","اختيرت كانبرا حلاً وسطاً بين سيدني وملبورن."],["What is the capital of Australia?","Canberra","Sydney","Melbourne","Perth","Canberra was a compromise between Sydney and Melbourne."]],
+[2,["ما الصيغة الكيميائية للماء؟","H₂O","CO₂","O₂","NaCl","ذرتا هيدروجين وذرة أكسجين."],["What is the chemical formula of water?","H₂O","CO₂","O₂","NaCl","Two hydrogen atoms and one oxygen."]],
+[2,["ما الكوكب المعروف بالكوكب الأحمر؟","المريخ","الزهرة","المشتري","عطارد","لونه من أكاسيد الحديد."],["Which is the Red Planet?","Mars","Venus","Jupiter","Mercury","Iron oxides give it its color."]],
+[2,["ما الغاز الذي يمتصه النبات في البناء الضوئي؟","ثاني أكسيد الكربون","الأكسجين","النيتروجين","الهيدروجين","ويُطلق النبات الأكسجين."],["Which gas do plants absorb in photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen","Plants release oxygen in return."]],
+[2,["ما الرمز الكيميائي للذهب؟","Au","Ag","Fe","Gd","من الاسم اللاتيني Aurum."],["What is the chemical symbol for gold?","Au","Ag","Fe","Gd","From the Latin aurum."]],
+[3,["كم لاعباً لفريق كرة القدم في الملعب؟","11","9","10","12","منهم حارس المرمى."],["How many players does a soccer team field?","11","9","10","12","That includes the goalkeeper."]],
+[3,["كل كم سنة تقام الألعاب الأولمبية الصيفية عادةً؟","4","2","3","5","تأجلت دورة طوكيو 2020 إلى 2021."],["How often are the Summer Olympics usually held, in years?","4","2","3","5","Tokyo 2020 was delayed to 2021."]],
+[3,["أي دولة فازت بكأس العالم 2022؟","الأرجنتين","فرنسا","البرازيل","المغرب","فازت على فرنسا بركلات الترجيح."],["Who won the 2022 World Cup?","Argentina","France","Brazil","Morocco","They beat France on penalties."]],
+[3,["ما طول سباق الماراثون تقريباً؟","42.2 كم","21.1 كم","30 كم","50 كم","الطول الرسمي 42.195 كم."],["About how long is a marathon?","42.2 km","21.1 km","30 km","50 km","The official distance is 42.195 km."]],
+[4,["كم يوماً في السنة الكبيسة؟","366","364","365","367","يضاف يوم إلى فبراير."],["How many days are in a leap year?","366","364","365","367","February gets an extra day."]],
+[4,["كم عدد ألوان قوس قزح المتعارف عليها؟","7","5","6","8","من الأحمر إلى البنفسجي."],["How many colors are traditionally in a rainbow?","7","5","6","8","From red to violet."]],
+[4,["كم ضلعاً للشكل السداسي؟","6","5","7","8","ومنه خلايا النحل."],["How many sides does a hexagon have?","6","5","7","8","Honeycomb cells are hexagons."]],
+[4,["ما الحيوان الملقب بسفينة الصحراء؟","الجمل","الحصان","الفيل","المها","لقدرته على تحمل العطش والسير في الرمال."],["Which animal is called the ship of the desert?","Camel","Horse","Elephant","Oryx","It endures thirst and walks well on sand."]]];
+const T={ar:{c:["التاريخ","الجغرافيا","العلوم","الرياضة","معلومات عامة"],d:"⭐ التحدي اليومي",pts:"النقاط",lv:"المستوى",n:"التالي",h:"الرئيسية",ok:"إجابة صحيحة!",no:"إجابة خاطئة",res:"نتيجتك",done:"أنهيت تحدي اليوم، عد غداً",b:["مبتدئ","متمكّن","خبير"]},
+en:{c:["History","Geography","Science","Sports","General Knowledge"],d:"⭐ Daily challenge",pts:"Points",lv:"Level",n:"Next",h:"Home",ok:"Correct!",no:"Wrong",res:"Your score",done:"Daily challenge done. Come back tomorrow",b:["Beginner","Skilled","Expert"]}};
+let S={lang:"ar",pts:0,day:""};try{Object.assign(S,JSON.parse(localStorage.qw||"{}"))}catch(e){}
+const save=()=>{try{localStorage.qw=JSON.stringify(S)}catch(e){}};
+let list,i,score,order,picked,screen="home";
+const today=()=>new Date().toISOString().slice(0,10),mix=a=>a.sort(()=>Math.random()-.5);
+function el(t,x,p,c){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e);return e}
+function start(c){if(c<0){const n=Math.floor(Date.now()/864e5);list=[0,1,2,3,4].map(k=>Q[k*4+n%4])}else list=Q.filter(q=>q[0]===c);i=score=0;screen="q";next()}
+function next(){picked=null;order=mix([1,2,3,4]);draw()}
+function answer(k){picked=k;if(k===1){score++;S.pts+=10;save()}draw()}
+function draw(){
+const t=T[S.lang],v=document.getElementById("v");v.textContent="";
+document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
+document.getElementById("l").textContent=S.lang==="ar"?"English":"العربية";
+if(screen==="home"){
+el("div",`${t.pts}: ${S.pts} · ${t.lv} ${1+Math.floor(S.pts/100)} · 🏅 ${t.b[S.pts>=500?2:S.pts>=200?1:0]}`,v,"c");
+const d=el("button",S.day===today()?t.done:t.d,v,"p");d.disabled=S.day===today();d.onclick=()=>{S.day=today();save();start(-1)};
+const g=el("div","",v,"g");g.style.marginTop="12px";t.c.forEach((n,k)=>el("button",n,g).onclick=()=>start(k));return}
+if(screen==="end"){el("div",`${t.res}: ${score} / ${list.length}`,v,"c");el("button",t.h,v,"p").onclick=()=>{screen="home";draw()};return}
+const q=list[i][S.lang==="ar"?1:2];el("div",`${i+1}/${list.length} — ${q[0]}`,v,"c");const o=el("div","",v,"o");
+order.forEach(k=>{const b=el("button",q[k],o,picked?(k===1?"ok":k===picked?"no":""):"");b.disabled=!!picked;b.onclick=()=>answer(k)});
+if(picked){el("div",`${picked===1?t.ok:t.no} ${q[5]}`,v,"c");el("button",t.n,v,"p").onclick=()=>{if(++i<list.length)next();else{screen="end";draw()}}}}
+document.getElementById("l").onclick=()=>{S.lang=S.lang==="ar"?"en":"ar";save();draw()};
+draw();
+</script></body></html>
