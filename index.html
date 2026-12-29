@@ -379,12 +379,29 @@ draw();
 [3,["في أي بلد أُقيمت كأس العالم 2014؟","البرازيل","ألمانيا","جنوب أفريقيا","روسيا","فازت ألمانيا."],["Host of the 2014 World Cup?","Brazil","Germany","South Africa","Russia","Won by Germany."]],
 [4,["كم عدد أضلاع المضلع السباعي؟","7","6","8","5","سبعة أضلاع."],["Sides in a heptagon?","7","6","8","5","Seven sides."]],
 [4,["ما اسم المقياس الذي يقيس اللزوجة؟","اللزوجة","البارومتر","الأمبيرومتر","السكسنت","مقاومة الجريان."],["Property measured by a viscometer?","Viscosity","Pressure","Current","Angle","Fluid resistance."]]],
+
 [ /* المستوى 40 */
-[0,["في أي عام تأسست منظمة الصحة العالمية؟","1948","1945","1952","1960","تابعة للأمم المتحدة."],["Year WHO was founded?","1948","1945","1952","1960","UN health agency."]],
-[0,["من مؤلف رواية 1984؟","جورج أورويل","ألدوس هكسلي","راي برادبري","إرنست همينغوي","أدب ديستوبي."],["Who wrote 1984?","George Orwell","Aldous Huxley","Ray Bradbury","Hemingway","Dystopian novel."]],
-[1,["ما عاصمة الدنمارك؟","كوبنهاغن","أورهوس","أودنسه","آلبورغ","على جزر سيلاند."],["Capital of Denmark?","Copenhagen","Aarhus","Odense","Aalborg","On Zealand."]],
-[1,["ما أكبر بحيرة في أفريقيا مساحةً؟","فيكتوريا","تنجانيقا","مالاوي","تشاد","منابع النيل."],["Largest lake in Africa by area?","Lake Victoria","Tanganyika","Malawi","Chad","Nile headwaters."]],
-[2,["ما العنصر الكيميائي الذي رمزه Pb؟","الرصاص","البلاتين","البلاديوم","البورون","من اللاتينية Plumbum."],["Element with symbol Pb?","Lead","Platinum","Palladium","Boron","From Latin Plumbum."]],
-[2,["ما نوع ا[0,["من كان أول إمبراطور روماني؟","أغسطس","يوليوس قيصر","نيرون","تراجان","بدأ حكمه سنة 27 قبل الميلاد."],["Who was the first Roman emperor?","Augustus","Julius Caesar","Nero","Trajan","His reign began in 27 BC."]],
-]];const base=start;start=function(c){const lv=1+Math.floor(S.pts/100);if(c<0||lv<2)return base(c);daily=false;const idx=Math.min(lv,40)-2;const pool=H[idx]||H[H.length-1];list=pool.filter(q=>q[0]===c);i=score=0;screen="q";next()};
+
+[0,["في أي عام تأسست منظمة الصحة العالمية؟","1948","1945","1952","1960","تأسست كوكالة متخصصة للأمم المتحدة."],["In what year was the WHO founded?","1948","1945","1952","1960","It became a specialized UN agency."]],
+
+[0,["من مؤلف رواية 1984؟","جورج أورويل","ألدوس هكسلي","راي برادبري","إرنست همينغوي","رواية أدبية شهيرة."],["Who wrote the novel 1984?","George Orwell","Aldous Huxley","Ray Bradbury","Ernest Hemingway","A famous literary novel."]],
+
+[1,["ما عاصمة الدنمارك؟","كوبنهاغن","أورهوس","أودنسه","آلبورغ","تقع في جزيرة زيلاند."],["What is the capital of Denmark?","Copenhagen","Aarhus","Odense","Aalborg","It is located on Zealand."]],
+
+[1,["ما أكبر بحيرة في أفريقيا مساحةً؟","بحيرة فيكتوريا","تنجانيقا","مالاوي","تشاد","تقع بين عدة دول أفريقية."],["What is the largest lake in Africa by area?","Lake Victoria","Tanganyika","Malawi","Chad","It borders several African countries."]],
+
+[2,["ما الرمز الكيميائي للرصاص؟","Pb","Pt","Pd","B","مشتق من الاسم اللاتيني Plumbum."],["What is the chemical symbol for lead?","Pb","Pt","Pd","B","Derived from the Latin word Plumbum."]],
+
+[2,["ما العضية التي تحتوي على معظم المادة الوراثية في الخلية؟","النواة","الريبوسوم","جهاز غولجي","الميتوكوندريا","تحتوي على معظم DNA في الخلايا البشرية."],["Which organelle contains most of a cell's genetic material?","Nucleus","Ribosome","Golgi apparatus","Mitochondrion","It contains most of the DNA in human cells."]],
+
+[3,["كم لاعباً في فريق كرة السلة داخل الملعب؟","5","6","7","4","خمسة لاعبين لكل فريق."],["How many basketball players are on court per team?","5","6","7","4","Five players per team."]],
+
+[3,["في أي بلد أقيمت كأس العالم لكرة القدم 2014؟","البرازيل","ألمانيا","جنوب أفريقيا","روسيا","فازت ألمانيا بالبطولة."],["Which country hosted the 2014 FIFA World Cup?","Brazil","Germany","South Africa","Russia","Germany won the tournament."]],
+
+[4,["كم ضلعاً للمضلع السباعي؟","7","6","8","5","يتكون من سبعة أضلاع."],["How many sides does a heptagon have?","7","6","8","5","It has seven sides."]],
+
+[4,["ما اسم الجهاز الذي يقيس اللزوجة؟","مقياس اللزوجة","البارومتر","الأمبيرمتر","الترمومتر","يقيس مقاومة السائل للجريان."],["What instrument measures viscosity?","Viscometer","Barometer","Ammeter","Thermometer","It measures a fluid's resistance to flow."]]
+  ]
+];
+const base=start;start=function(c){const lv=1+Math.floor(S.pts/100);if(c<0||lv<2)return base(c);daily=false;const idx=Math.min(lv,40)-2;const pool=H[idx]||H[H.length-1];list=pool.filter(q=>q[0]===c);i=score=0;screen="q";next()};
 </script></body></html>
